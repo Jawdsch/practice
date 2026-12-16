@@ -55,6 +55,7 @@ input[type=text]:focus{border-color:var(--lapis)}
 .fb{min-height:34px;margin-top:12px;font-size:20px;font-weight:700}
 .fb.ok{color:var(--ok)}
 .fb.no{color:var(--red)}
+.fb.almost{color:var(--gold-d)}
 .shake{animation:sh .35s}
 @keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 .cert{text-align:center;border:6px double var(--gold);background:#fffaf0}
@@ -118,6 +119,7 @@ input[type=text]:focus{border-color:var(--lapis)}
       <li><b>Level 6:</b> Write <b>a</b> or <b>an</b> and the plural. <i>an old ox → old oxen</i></li>
       <li><b>Level 7:</b> Expert level. Complete the sentence with <b>a</b>, <b>an</b> or the plural.</li>
       <li>Type the word and press <b>Enter</b> or <b>Check</b>.</li>
+      <li>In sentences: the first word starts with a <b>capital letter</b>. Forgot it? You don’t lose a life – but you must correct it. A capital letter in the middle of a sentence costs a life.</li>
       <li>You have <b>3 lives</b> in every level. A wrong answer costs one life. You see the right answer, and the task comes back later.</li>
       <li>No lives left? <b>The curse of the pharaoh!</b> The level starts again.</li>
       <li>At the end you get a <b>certificate</b>. Take <b>1 screenshot</b> of the certificate and put it in OneNote.</li>
@@ -244,7 +246,7 @@ const LEVELS = [
   {name:'Plurals · Write the plural', task:'Write the plural.',
    items: () => WORDS.map(([s,p]) => ({html:`one <b>${s}</b> → ${rnd(NUM)} ${GAP}`, answers:[p], show:B(p)}))},
   {name:'a or an?', task:'Write a or an.',
-   items: () => ART.map(([x,a,y]) => ({html:`${x}${GAP}${y}`, answers:[a], show:`${x}${B(a)}${y}`}))},
+   items: () => ART.map(([x,a,y]) => ({html:`${x}${GAP}${y}`, answers:[a], form:cap(a, x === ''), show:`${x}${B(cap(a, x === ''))}${y}`}))},
   {name:'Plurals · Write the singular', task:'Write the singular.',
    items: () => WORDS.map(([s,p]) => ({html:`two <b>${p}</b> → one ${GAP}`, answers:[s], show:B(s)}))},
   {name:'Plurals · Spelling', task:'Write the plural. Be careful with the spelling.',
@@ -252,12 +254,12 @@ const LEVELS = [
   {name:'Plurals · Sentences', task:'Complete the sentence with the plural.',
    items: () => SENT.map(([x,w,y]) => {
      const p = PL[w];
-     return {html:`${x}${GAP}${y} <span class="hint">(${w})</span>`, answers:[p], show:`${x}${B(cap(p, x === ''))}${y}`};
+     return {html:`${x}${GAP}${y} <span class="hint">(${w})</span>`, answers:[p], form:cap(p, x === ''), show:`${x}${B(cap(p, x === ''))}${y}`};
    })},
   {name:'a/an + plural', task:'Write a or an. Then write the plural.',
    items: () => MIX.map(([w,adj,a,p]) => ({html:`${IN(3)} ${w} → ${adj}${IN(7)}`, answers:[a,p], show:`${B(cap(a, true))} ${w} → ${adj}${B(p)}`}))},
   {name:'Expert · Sentences', task:'Complete the sentence with a, an or the plural.',
-   items: () => EXPERT.map(([x,w,y,ans]) => ({html:`${x}${GAP}${y} <span class="hint">(${w === '*' ? 'a/an' : w})</span>`, answers:[ans], show:`${x}${B(cap(ans, x === ''))}${y}`}))}
+   items: () => EXPERT.map(([x,w,y,ans]) => ({html:`${x}${GAP}${y} <span class="hint">(${w === '*' ? 'a/an' : w})</span>`, answers:[ans], form:cap(ans, x === ''), show:`${x}${B(cap(ans, x === ''))}${y}`}))}
 ];
 const N = LEVELS.length;
 const ANKH = '<svg viewBox="0 0 26 34"><ellipse cx="13" cy="8" rx="6" ry="7" fill="none" stroke="#c8962c" stroke-width="3.2"/><rect x="11.4" y="14" width="3.2" height="19" fill="#c8962c"/><rect x="3" y="15.5" width="20" height="3.2" fill="#c8962c"/></svg>';
@@ -301,6 +303,7 @@ function next() {
     });
   });
   $('b-check').disabled = false; busy = false;
+  $('ans').setAttribute('autocapitalize', it.form && it.form[0] !== it.form[0].toLowerCase() ? 'sentences' : 'off');
   setTimeout(() => ins[0].focus(), 30);
 }
 function check() {
@@ -308,13 +311,25 @@ function check() {
   const it = queue[0], ins = inputs(), vals = ins.map(el => norm(el.value));
   if (vals.some(v => !v)) { ins[vals.findIndex(v => !v)].focus(); return; }
   busy = true; ins.forEach(el => el.disabled = true); $('b-check').disabled = true;
-  if (vals.every((v, i) => v === it.answers[i])) {
+  let middle = false;
+  if (it.form && vals[0] === it.answers[0]) {
+    // Satz: Großbuchstabe am Satzanfang vergessen → Hinweis, kein Leben weg; Großbuchstabe mitten im Satz → Fehler
+    const raw = ins[0].value.trim().replace(/[’`´]/g, "'"), f = it.form, start = f[0] !== f[0].toLowerCase();
+    if (raw !== f) {
+      if (start && raw[0].toUpperCase() + raw.slice(1) === f) {
+        $('fb').innerHTML = 'Almost! The sentence starts with this word – use a capital letter.'; $('fb').className = 'fb almost';
+        ins[0].disabled = false; $('b-check').disabled = false; busy = false; ins[0].focus(); return;
+      }
+      middle = true;
+    }
+  }
+  if (!middle && vals.every((v, i) => v === it.answers[i])) {
     $('fb').textContent = 'Correct!'; $('fb').className = 'fb ok';
     queue.shift(); solved++; setTimeout(next, 650);
   } else {
     mistakes[level]++; lives--; drawLives();
     $('prompt').classList.remove('shake'); void $('prompt').offsetWidth; $('prompt').classList.add('shake');
-    $('fb').innerHTML = `Not right. The answer is: <span class="right">${it.show}</span>`; $('fb').className = 'fb no';
+    $('fb').innerHTML = `${middle ? 'Careful: no capital letter in the middle of the sentence! ' : 'Not right. '}The answer is: <span class="right">${it.show}</span>`; $('fb').className = 'fb no';
     // Aufgabe kommt später wieder (nicht sofort, damit man nicht einfach abschreibt)
     queue.shift(); queue.splice(Math.min(queue.length, 3 + Math.floor(Math.random()*3)), 0, it);
     if (lives <= 0) { curses++; setTimeout(() => show('s-curse'), 2200); }
