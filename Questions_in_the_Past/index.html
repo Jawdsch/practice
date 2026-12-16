@@ -55,6 +55,7 @@ input[type=text]:focus{border-color:var(--lapis)}
 .fb{min-height:34px;margin-top:12px;font-size:20px;font-weight:700}
 .fb.ok{color:var(--ok)}
 .fb.no{color:var(--red)}
+.fb.almost{color:var(--gold-d)}
 .shake{animation:sh .35s}
 @keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 .cert{text-align:center;border:6px double var(--gold);background:#fffaf0}
@@ -121,7 +122,8 @@ input[type=text]:focus{border-color:var(--lapis)}
       <li><b>Level 4:</b> Ask about the underlined part. Write the whole question.</li>
       <li><b>Level 5:</b> Who-questions – with or without <b>did</b>?</li>
       <li><b>Level 6:</b> Expert level. Find the mistake and write the correct question.</li>
-      <li>You don’t need a question mark. Capital letters don’t matter.</li>
+      <li>Write exactly: a <b>capital letter</b> at the start and a <b>question mark</b> at the end. Forgot one of them? You don’t lose a life – but you must correct it.</li>
+      <li>Capital letters in the middle count: <i>carter</i> instead of <i>Carter</i> costs a life.</li>
       <li>Press <b>Enter</b> or <b>Check</b>.</li>
       <li>You have <b>3 lives</b> in every level. A wrong answer costs one life. You see the right answer, and the task comes back later.</li>
       <li>No lives left? <b>The curse of the pharaoh!</b> The level starts again.</li>
@@ -242,23 +244,24 @@ const L6 = [ // Expert: find the mistake
 ];
 const shuffle = a => { a = [...a]; for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 const cap = s => s[0].toUpperCase() + s.slice(1);
-const Q = s => cap(s).replace(/\begypt\b/g,'Egypt').replace(/\bcarter\b/g,'Carter').replace(/\bvienna\b/g,'Vienna')
-  .replace(/\bemma\b/g,'Emma').replace(/\blord carnarvon\b/g,'Lord Carnarvon') + '?';
+const NAMES = ['Egypt', 'Carter', 'Vienna', 'Emma', 'Lord Carnarvon'];
+const proper = s => NAMES.reduce((t, n) => t.replace(new RegExp('\\b' + n.toLowerCase() + '\\b', 'g'), n), s);
+const Q = s => cap(proper(s)) + '?';
 const GAP = '<span class="gap">&nbsp;?&nbsp;</span>';
 const B = t => `<b class="sol">${t}</b>`;
 const LEVELS = [
   {name:'Word order', task:'Put the words in the right order. Write the question.', full:true,
-   items: () => L1.map(([w, a]) => ({html:`<span class="chips">${shuffle(w).map(x => `<span class="wchip">${x}</span>`).join(' ')}</span>`, answers:a, show:B(Q(a[0]))}))},
+   items: () => L1.map(([w, a]) => ({html:`<span class="chips">${shuffle(w).map(x => `<span class="wchip">${x}</span>`).join(' ')}</span>`, answers:a, forms:a.map(Q), show:B(Q(a[0]))}))},
   {name:'Question words', task:'Write the question word for the underlined part.',
-   items: () => L2.map(([s, q, a]) => ({html:`${s}<br><span class="q2">${GAP} ${q.replace('… ', '')}</span>`, answers:a, show:`${B(cap(a[0]))} ${q.replace('… ', '')}`}))},
+   items: () => L2.map(([s, q, a]) => ({html:`${s}<br><span class="q2">${GAP} ${q.replace('… ', '')}</span>`, answers:a, forms:a.map(cap), show:`${B(cap(a[0]))} ${q.replace('… ', '')}`}))},
   {name:'did, was or were?', task:'Write did, was or were.',
-   items: () => L3.map(([s, a]) => ({html:s.replace('…', GAP), answers:a, show:s.replace('…', B(a[0])).replace(/^<b class="sol">(\w)/, (m, c) => m.replace(c, c.toUpperCase()))}))},
+   items: () => L3.map(([s, a]) => ({html:s.replace('…', GAP), answers:a, forms:a.map(w => s.startsWith('…') ? cap(w) : w), show:s.replace('…', B(a[0])).replace(/^<b class="sol">(\w)/, (m, c) => m.replace(c, c.toUpperCase()))}))},
   {name:'Ask the question', task:'Ask about the underlined part. Write the question.', full:true,
-   items: () => L4.map(([s, a]) => ({html:s, answers:a, show:B(Q(a[0]))}))},
+   items: () => L4.map(([s, a]) => ({html:s, answers:a, forms:a.map(Q), show:B(Q(a[0]))}))},
   {name:'Who – with or without did?', task:'Ask about the underlined part. Careful with did!', full:true,
-   items: () => L5.map(([s, a]) => ({html:s, answers:a, show:B(Q(a[0]))}))},
+   items: () => L5.map(([s, a]) => ({html:s, answers:a, forms:a.map(Q), show:B(Q(a[0]))}))},
   {name:'Expert · Find the mistake', task:'There is one mistake. Write the correct question.', full:true,
-   items: () => L6.map(([s, a]) => ({html:`<span class="wrongq">${s}</span>`, answers:a, show:B(Q(a[0]))}))}
+   items: () => L6.map(([s, a]) => ({html:`<span class="wrongq">${s}</span>`, answers:a, forms:a.map(Q), show:B(Q(a[0]))}))}
 ];
 const N = LEVELS.length;
 const ANKH = '<svg viewBox="0 0 26 34"><ellipse cx="13" cy="8" rx="6" ry="7" fill="none" stroke="#c8962c" stroke-width="3.2"/><rect x="11.4" y="14" width="3.2" height="19" fill="#c8962c"/><rect x="3" y="15.5" width="20" height="3.2" fill="#c8962c"/></svg>';
@@ -266,6 +269,7 @@ const ANKH = '<svg viewBox="0 0 26 34"><ellipse cx="13" cy="8" rx="6" ry="7" fil
 const $ = id => document.getElementById(id);
 const show = id => { for (const s of document.querySelectorAll('main > section')) s.classList.add('hidden'); $(id).classList.remove('hidden'); window.scrollTo(0, 0); };
 // Fragezeichen, Punkt und Großschreibung sind egal; ’ und ' gelten gleich
+const clean = s => s.replace(/[’`´]/g,"'").replace(/\s+/g,' ').replace(/\s+\?/g,'?').trim();
 const norm = s => s.toLowerCase().replace(/[’`´]/g,"'").replace(/[?.!,]/g,' ').replace(/\s+/g,' ').trim();
 
 let rulesSeen = false, player = '', level = 0, queue = [], total = 0, solved = 0, lives = 3, busy = false;
@@ -295,20 +299,51 @@ function next() {
   if (!queue.length) return levelDone();
   $('prompt').innerHTML = queue[0].html; $('fb').textContent = ''; $('fb').className = 'fb';
   $('ans').value = ''; $('ans').disabled = false; $('b-check').disabled = false; busy = false;
+  const f0 = queue[0].forms[0];
+  $('ans').setAttribute('autocapitalize', f0[0] !== f0[0].toLowerCase() ? 'sentences' : 'off');
   setTimeout(() => $('ans').focus(), 30);
+}
+// Form prüfen: Nur Großbuchstabe am Anfang und Fragezeichen am Ende sind "Almost" (kein Leben weg).
+// Alles in der Mitte (z. B. carter statt Carter, Did mitten im Satz, Satzzeichen) zählt als Fehler.
+function judge(raw, form, full) {
+  if (full) {
+    const core = s => s.replace(/[?.!]+$/, '');
+    const startFixed = raw[0].toUpperCase() + raw.slice(1);
+    if (core(startFixed) !== core(form)) return {ok: false, middle: true};
+    const tips = [];
+    if (raw[0] !== raw[0].toUpperCase()) tips.push('Start with a capital letter.');
+    if (!/[^?.!]\?$/.test(raw)) tips.push('End with a question mark.');
+    return tips.length ? {ok: false, hint: tips.join(' ')} : {ok: true};
+  }
+  if (/[?.!,]/.test(raw)) return {ok: false, hint: 'Write only the word.'};
+  const startsQuestion = form[0] !== form[0].toLowerCase();
+  if (startsQuestion) {
+    if ((raw[0].toUpperCase() + raw.slice(1)) !== form) return {ok: false, middle: true};
+    return raw === form ? {ok: true} : {ok: false, hint: 'The question starts with this word – use a capital letter.'};
+  }
+  return raw === form ? {ok: true} : {ok: false, middle: true};
 }
 function check() {
   if (busy) return;
   const v = norm($('ans').value); if (!v) return;
   busy = true; $('ans').disabled = true; $('b-check').disabled = true;
-  const it = queue[0];
-  if (it.answers.map(norm).includes(v)) {
+  const it = queue[0], raw = clean($('ans').value), idx = it.answers.map(norm).indexOf(v);
+  const res = idx >= 0 ? judge(raw, it.forms[idx], !!LEVELS[level].full) : {ok: false};
+  if (res.hint) {
+    // Inhalt richtig, nur Anfang/Ende falsch: kein Leben weg, aber ausbessern
+    $('fb').innerHTML = `Almost! ${res.hint}`; $('fb').className = 'fb almost';
+    $('ans').disabled = false; $('b-check').disabled = false; busy = false;
+    const el = $('ans'); el.focus(); el.setSelectionRange(el.value.length, el.value.length);
+    return;
+  }
+  if (res.ok) {
     $('fb').textContent = 'Correct!'; $('fb').className = 'fb ok';
     queue.shift(); solved++; setTimeout(next, 700);
   } else {
     mistakes[level]++; lives--; drawLives();
     $('prompt').classList.remove('shake'); void $('prompt').offsetWidth; $('prompt').classList.add('shake');
-    $('fb').innerHTML = `Not right. The answer is: <span class="right">${it.show}</span>`; $('fb').className = 'fb no';
+    const why = res.middle ? 'Careful with capital letters in the middle of the sentence! ' : 'Not right. ';
+    $('fb').innerHTML = `${why}The answer is: <span class="right">${it.show}</span>`; $('fb').className = 'fb no';
     queue.shift(); queue.splice(Math.min(queue.length, 3 + Math.floor(Math.random()*3)), 0, it);
     if (lives <= 0) { curses++; setTimeout(() => show('s-curse'), 2600); }
     else setTimeout(next, 3000);
