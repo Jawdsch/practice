@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vokabeln · Ancient Egypt – Plurals</title>
+<style>
+:root{
+  --sand:#f4e6c4; --papyrus:#f8eed4; --gold:#c8962c; --gold-d:#9a6e17; --lapis:#1f4e8c; --lapis-d:#163a69;
+  --red:#b4532a; --ink:#3b2a14; --ink-soft:#6b5536; --ok:#2f7d4a; --line:#d9c08a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--sand);color:var(--ink);font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif;
+  background-image:radial-gradient(rgba(154,110,23,.08) 1px,transparent 1px);background-size:14px 14px;
+  display:flex;flex-direction:column;align-items:center;min-height:100%;-webkit-text-size-adjust:100%}
+header{width:100%;background:var(--lapis);color:#f8eed4;position:relative;overflow:hidden}
+header .in{max-width:760px;margin:0 auto;padding:14px 16px 10px;display:flex;align-items:center;gap:14px}
+header svg{flex:none}
+header h1{margin:0;font-size:22px;letter-spacing:.5px;font-weight:700}
+header p{margin:2px 0 0;font-size:14px;opacity:.85}
+.band{height:12px;width:100%;background:
+  linear-gradient(135deg,var(--gold) 25%,transparent 25%) -6px 0/12px 12px,
+  linear-gradient(225deg,var(--gold) 25%,transparent 25%) -6px 0/12px 12px,
+  linear-gradient(315deg,var(--gold) 25%,transparent 25%) 0 0/12px 12px,
+  linear-gradient(45deg,var(--gold) 25%,var(--red) 25%) 0 0/12px 12px}
+main{width:100%;max-width:760px;padding:18px 16px 40px;flex:1}
+.card{background:var(--papyrus);border:2px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 3px 0 rgba(154,110,23,.25)}
+h2{margin:0 0 10px;font-size:22px;color:var(--lapis-d)}
+p{line-height:1.5;margin:8px 0}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:22px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fffaf0;color:var(--ink);outline:none}
+input[type=text]:focus{border-color:var(--lapis)}
+.btn{display:inline-block;font:inherit;font-size:18px;font-weight:700;padding:12px 20px;border-radius:10px;border:none;cursor:pointer;
+  background:var(--lapis);color:#fff;box-shadow:0 3px 0 var(--lapis-d);margin:12px 8px 0 0}
+.btn.gold{background:var(--gold);box-shadow:0 3px 0 var(--gold-d);color:#2b1d07}
+.btn.ghost{background:transparent;color:var(--lapis);box-shadow:none;border:2px solid var(--lapis)}
+.btn:disabled{opacity:.45;cursor:default}
+.rules li{margin:6px 0;line-height:1.45}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.lvl{font-weight:700;color:var(--lapis-d)}
+.lives{display:flex;gap:4px}
+.lives svg{width:26px;height:34px}
+.lives .lost{opacity:.18}
+.bar{height:12px;background:#ead9ad;border-radius:8px;overflow:hidden;margin:6px 0 16px}
+.bar>div{height:100%;background:var(--gold);width:0;transition:width .3s}
+.task{font-size:15px;color:var(--ink-soft);margin:0 0 6px}
+.prompt{font-size:28px;line-height:1.35;margin:4px 0 14px}
+.prompt b{color:var(--lapis-d)}
+.prompt .gap{display:inline-block;min-width:90px;border-bottom:3px solid var(--gold);color:var(--gold-d)}
+.hint{font-size:20px;color:var(--ink-soft)}
+.row{display:flex;gap:10px;align-items:stretch}
+.row input{flex:1}
+.row .btn{margin:0}
+.fb{min-height:34px;margin-top:12px;font-size:20px;font-weight:700}
+.fb.ok{color:var(--ok)}
+.fb.no{color:var(--red)}
+.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.cert{text-align:center;border:6px double var(--gold);background:#fffaf0}
+.cert h2{font-size:28px;margin-top:6px}
+.cert .name{font-size:30px;font-weight:700;color:var(--lapis-d);border-bottom:2px solid var(--line);display:inline-block;padding:0 18px 4px;margin:6px 0 10px}
+.cert table{margin:10px auto;border-collapse:collapse;font-size:18px}
+.cert td{padding:6px 14px;border-bottom:1px solid var(--line);text-align:left}
+.cert td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.stars{font-size:40px;letter-spacing:6px;color:var(--gold);margin:4px 0}
+.small{font-size:14px;color:var(--ink-soft)}
+.shot{margin-top:14px;padding:12px;border-radius:10px;background:var(--lapis);color:#fff;font-weight:700}
+.curse{text-align:center}
+.curse h2{color:var(--red);font-size:28px}
+.hidden{display:none}
+.prompt input.in{font:inherit;font-size:24px;padding:4px 8px;margin:2px 0;border:2px solid var(--gold);border-radius:8px;background:#fffaf0;color:var(--ink);outline:none;vertical-align:baseline}
+.prompt input.in:focus{border-color:var(--lapis)}
+.right{color:var(--ink);font-weight:400}
+.right b.sol{color:var(--lapis)}
+@media (max-width:520px){.cert table{font-size:15px}.cert td{padding:5px 6px}.prompt{font-size:23px}header h1{font-size:19px}.row{flex-direction:column}.row .btn{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <svg width="64" height="46" viewBox="0 0 64 46" aria-hidden="true">
+      <circle cx="50" cy="12" r="7" fill="#c8962c"/>
+      <polygon points="4,44 24,12 44,44" fill="#c8962c"/>
+      <polygon points="24,12 44,44 34,44" fill="#9a6e17"/>
+      <polygon points="30,44 44,22 58,44" fill="#e0b450"/>
+      <polygon points="44,22 58,44 51,44" fill="#9a6e17"/>
+    </svg>
+    <div><h1>Ancient Egypt – Plurals</h1><p>Vokabeln · E2</p></div>
+  </div>
+  <div class="band"></div>
+</header>
+
+<main>
+  <!-- Start -->
+  <section id="s-start" class="card">
+    <h2>Welcome to the land of the pharaohs!</h2>
+    <p>One man – two <b>men</b>. One box – two <b>boxes</b>. An ox – two <b>oxen</b>. Can you get through all 7 levels?</p>
+    <label for="name">Your name</label>
+    <input type="text" id="name" maxlength="30" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="First name and last name">
+    <div>
+      <button class="btn gold" id="b-rules">Rules</button>
+      <button class="btn" id="b-start" disabled>Start</button>
+    </div>
+    <p class="small">Read the rules first.</p>
+  </section>
+
+  <!-- Rules -->
+  <section id="s-rules" class="card hidden">
+    <h2>Rules</h2>
+    <ul class="rules">
+      <li>There are <b>7 levels</b>. You play them one after the other.</li>
+      <li><b>Level 1:</b> Write the plural. <i>one man → two men</i></li>
+      <li><b>Level 2:</b> Write <b>a</b> or <b>an</b>. Use <b>an</b> before a vowel sound. <i>It’s an animal.</i></li>
+      <li><b>Level 3:</b> Write the singular. <i>two men → one man</i></li>
+      <li><b>Level 4:</b> Write the plural. Be careful with the spelling. <i>a big box → big boxes</i></li>
+      <li><b>Level 5:</b> Complete the sentence with the plural.</li>
+      <li><b>Level 6:</b> Write <b>a</b> or <b>an</b> and the plural. <i>an old ox → old oxen</i></li>
+      <li><b>Level 7:</b> Expert level. Complete the sentence with <b>a</b>, <b>an</b> or the plural.</li>
+      <li>Type the word and press <b>Enter</b> or <b>Check</b>.</li>
+      <li>You have <b>3 lives</b> in every level. A wrong answer costs one life. You see the right answer, and the task comes back later.</li>
+      <li>No lives left? <b>The curse of the pharaoh!</b> The level starts again.</li>
+      <li>At the end you get a <b>certificate</b>. Take <b>1 screenshot</b> of the certificate and put it in OneNote.</li>
+    </ul>
+    <button class="btn" id="b-back">OK</button>
+  </section>
+
+  <!-- Game -->
+  <section id="s-game" class="card hidden">
+    <div class="top">
+      <div class="lvl" id="lvl">Level 1 of 3</div>
+      <div class="lives" id="lives"></div>
+    </div>
+    <div class="bar"><div id="bar"></div></div>
+    <p class="task" id="task"></p>
+    <div class="prompt" id="prompt"></div>
+    <div class="row">
+      <input type="text" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer">
+      <button class="btn" id="b-check">Check</button>
+    </div>
+    <div class="fb" id="fb"></div>
+  </section>
+
+  <!-- Curse -->
+  <section id="s-curse" class="card curse hidden">
+    <svg width="90" height="90" viewBox="0 0 90 90" aria-hidden="true">
+      <path d="M20 20 Q45 5 70 20 L66 70 Q45 85 24 70 Z" fill="#1f4e8c"/>
+      <path d="M28 28 Q45 20 62 28 L60 62 Q45 72 30 62 Z" fill="#c8962c"/>
+      <circle cx="38" cy="42" r="4" fill="#3b2a14"/><circle cx="52" cy="42" r="4" fill="#3b2a14"/>
+      <path d="M38 56 Q45 52 52 56" stroke="#3b2a14" stroke-width="3" fill="none"/>
+    </svg>
+    <h2>The curse of the pharaoh!</h2>
+    <p>No lives left. This level starts again.</p>
+    <button class="btn" id="b-again">Try again</button>
+  </section>
+
+  <!-- Level done -->
+  <section id="s-done" class="card hidden">
+    <h2 id="done-h">Level 1 done!</h2>
+    <p id="done-p"></p>
+    <button class="btn" id="b-next">Next level</button>
+  </section>
+
+  <!-- Certificate -->
+  <section id="s-cert" class="card cert hidden">
+    <div class="small">Vokabeln · E2</div>
+    <h2>Certificate</h2>
+    <div>Ancient Egypt – Plurals</div>
+    <div class="name" id="c-name"></div>
+    <div class="stars" id="c-stars"></div>
+    <table id="c-table"></table>
+    <div class="small" id="c-date"></div>
+    <div class="shot">Take 1 screenshot of this certificate and put it in OneNote.</div>
+  </section>
+</main>
+
+<script>
+// Level 1, 3, 5: Plurale aus More! 2 (alt), Unit 11: SB S. 79/5, S. 83 (Grammar), WB S. 80/11
+// Level 2, 4, 6: nach test-english.com "A/an, plurals" Exercise 1–3, umgebaut und auf Ägypten abgestimmt
+const WORDS = [
+  ['man','men'],['woman','women'],['child','children'],['person','people'],['foot','feet'],['tooth','teeth'],
+  ['goose','geese'],['ox','oxen'],['fish','fish'],['sheep','sheep'],['knife','knives'],['thief','thieves'],['leaf','leaves']
+];
+const PL = Object.fromEntries(WORDS);
+// Level 2 (wie Exercise 1): a/an im Satz
+const ART = [
+  ['It’s ', 'an', ' animal.'], ['The pharaoh needs ', 'a', ' new tomb.'], ['It’s ', 'a', ' useful map.'],
+  ['I’m ', 'a', ' farmer.'], ['It’s sunny. Do you have ', 'an', ' umbrella?'], ['He’s ', 'an', ' Egyptian priest.'],
+  ['The servant needs ', 'a', ' hat.'], ['Is she ', 'a', ' weaver?'], ['We have ', 'an', ' ugly goat.'],
+  ['The workers need ', 'an', ' hour for one stone.'], ['The soldier wears ', 'a', ' uniform.'],
+  ['Carter found ', 'an', ' amazing mask.'], ['There’s ', 'a', ' snake in the tomb!'], ['It’s ', 'an', ' old temple.']
+];
+// Level 4 (wie Exercise 2): Plural, auch mit Adjektiv – [links, vor der Lücke, nach der Lücke, Lösung]
+const SPELL = [
+  ['a university', '', '', 'universities'], ['a sandwich', '', '', 'sandwiches'], ['a street', '', '', 'streets'],
+  ['a rich man', 'rich ', '', 'men'], ['one foot', 'two ', '', 'feet'], ['a dirty sandal', 'dirty ', '', 'sandals'],
+  ['an expensive watch', 'expensive ', '', 'watches'], ['a nice photograph', 'nice ', '', 'photographs'],
+  ['one glass of water', 'two ', ' of water', 'glasses'], ['a big box', 'big ', '', 'boxes'],
+  ['a happy baby', 'happy ', '', 'babies'], ['a young wife', 'young ', '', 'wives'],
+  ['a long day', 'long ', '', 'days'], ['an ancient city', 'ancient ', '', 'cities']
+];
+// Level 5: Sätze mit den Buch-Pluralen
+const SENT = [
+  ['The Egyptians hunted fish, ducks and ', 'goose', '.'], ['Two ', 'ox', ' worked in the field.'],
+  ['The sandals were made of palm ', 'leaf', '.'], ['Egyptian ', 'child', ' played ball games.'],
+  ['', 'man', ' wore make-up too.'], ['The farmer had twenty ', 'sheep', '.'],
+  ['Many ', 'person', ' in ancient Egypt worked as farmers.'], ['The Egyptians caught a lot of ', 'fish', ' in the Nile.'],
+  ['Rich ', 'woman', ' wore beautiful jewellery.'], ['', 'thief', ' stole the treasures from the tombs.'],
+  ['The priests used sharp ', 'knife', ' to make a mummy.'], ['People often walked barefoot, so their ', 'foot', ' were dirty.'],
+  ['The mummy still had all its ', 'tooth', '.']
+];
+// Level 6 (wie Exercise 3): a/an UND Plural – [Wort, Adjektiv vor dem Plural, a/an, Plural]
+const MIX = [
+  ['bus', '', 'a', 'buses'], ['nice family', 'nice ', 'a', 'families'], ['Egyptian child', 'Egyptian ', 'an', 'children'],
+  ['strong tooth', 'strong ', 'a', 'teeth'], ['nice dress', 'nice ', 'a', 'dresses'], ['angry wife', 'angry ', 'an', 'wives'],
+  ['uniform', '', 'a', 'uniforms'], ['amazing pyramid', 'amazing ', 'an', 'pyramids'], ['elephant', '', 'an', 'elephants'],
+  ['empty tomb', 'empty ', 'an', 'tombs'], ['old ox', 'old ', 'an', 'oxen'], ['hungry goose', 'hungry ', 'a', 'geese'],
+  ['clever thief', 'clever ', 'a', 'thieves'], ['hour', '', 'an', 'hours']
+];
+// Level 7 (Expert): Sätze zu Ancient Egypt und Howard Carter – a/an und alle Pluralarten gemischt; '*' = a oder an
+const EXPERT = [
+  ['', '*', ' Egyptian farmer worked in the fields.', 'an'],
+  ['The thieves stole three gold ', 'box', '.', 'boxes'],
+  ['Carter had to wait for ', '*', ' hour.', 'an'],
+  ['Carter’s ', 'workman', ' found the steps to the tomb.', 'workmen'],
+  ['', '*', ' yellow canary sang in Carter’s house.', 'a'],
+  ['Many ', 'family', ' lived near the Nile.', 'families'],
+  ['Tutankhamun’s mummy wore ', '*', ' gold mask.', 'a'],
+  ['The servants carried heavy ', 'dish', '.', 'dishes'],
+  ['', '*', ' insect bit Lord Carnarvon on the cheek.', 'an'],
+  ['The mummy had two broken ', 'tooth', '.', 'teeth'],
+  ['The ', 'person', ' in ancient Egypt believed in many gods.', 'people'],
+  ['The farmers kept ', 'sheep', ' and goats.', 'sheep'],
+  ['The pharaoh had many ', 'wife', '.', 'wives'],
+  ['Lord Carnarvon was ', '*', ' rich Englishman.', 'a']
+];
+const NUM = ['two','three','four','five','six','seven','eight','nine','ten'];
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const cap = (w, yes) => yes ? w[0].toUpperCase() + w.slice(1) : w;
+const GAP = '<span class="gap">&nbsp;?&nbsp;</span>';
+const IN = w => `<input class="in" style="width:${w}em" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`;
+const B = t => `<b class="sol">${t}</b>`;
+const LEVELS = [
+  {name:'Plurals · Write the plural', task:'Write the plural.',
+   items: () => WORDS.map(([s,p]) => ({html:`one <b>${s}</b> → ${rnd(NUM)} ${GAP}`, answers:[p], show:B(p)}))},
+  {name:'a or an?', task:'Write a or an.',
+   items: () => ART.map(([x,a,y]) => ({html:`${x}${GAP}${y}`, answers:[a], show:`${x}${B(a)}${y}`}))},
+  {name:'Plurals · Write the singular', task:'Write the singular.',
+   items: () => WORDS.map(([s,p]) => ({html:`two <b>${p}</b> → one ${GAP}`, answers:[s], show:B(s)}))},
+  {name:'Plurals · Spelling', task:'Write the plural. Be careful with the spelling.',
+   items: () => SPELL.map(([l,x,y,p]) => ({html:`${l} → ${x}${GAP}${y}`, answers:[p], show:`${l} → ${x}${B(p)}${y}`}))},
+  {name:'Plurals · Sentences', task:'Complete the sentence with the plural.',
+   items: () => SENT.map(([x,w,y]) => {
+     const p = PL[w];
+     return {html:`${x}${GAP}${y} <span class="hint">(${w})</span>`, answers:[p], show:`${x}${B(cap(p, x === ''))}${y}`};
+   })},
+  {name:'a/an + plural', task:'Write a or an. Then write the plural.',
+   items: () => MIX.map(([w,adj,a,p]) => ({html:`${IN(3)} ${w} → ${adj}${IN(7)}`, answers:[a,p], show:`${B(cap(a, true))} ${w} → ${adj}${B(p)}`}))},
+  {name:'Expert · Sentences', task:'Complete the sentence with a, an or the plural.',
+   items: () => EXPERT.map(([x,w,y,ans]) => ({html:`${x}${GAP}${y} <span class="hint">(${w === '*' ? 'a/an' : w})</span>`, answers:[ans], show:`${x}${B(cap(ans, x === ''))}${y}`}))}
+];
+const N = LEVELS.length;
+const ANKH = '<svg viewBox="0 0 26 34"><ellipse cx="13" cy="8" rx="6" ry="7" fill="none" stroke="#c8962c" stroke-width="3.2"/><rect x="11.4" y="14" width="3.2" height="19" fill="#c8962c"/><rect x="3" y="15.5" width="20" height="3.2" fill="#c8962c"/></svg>';
+
+const $ = id => document.getElementById(id);
+const show = id => { for (const s of document.querySelectorAll('main > section')) s.classList.add('hidden'); $(id).classList.remove('hidden'); window.scrollTo(0, 0); };
+const shuffle = a => { for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const norm = s => s.trim().toLowerCase().replace(/\s+/g,' ').replace(/[’`´]/g,"'");
+
+let rulesSeen = false, player = '', level = 0, queue = [], total = 0, solved = 0, lives = 3, busy = false;
+const mistakes = Array(N).fill(0); let curses = 0;
+
+$('name').addEventListener('input', () => { $('b-start').disabled = !(rulesSeen && $('name').value.trim().length >= 2); });
+$('b-rules').onclick = () => show('s-rules');
+$('b-back').onclick = () => { rulesSeen = true; show('s-start'); $('name').dispatchEvent(new Event('input')); $('name').focus(); };
+$('b-start').onclick = () => { player = $('name').value.trim(); startLevel(0); };
+$('b-again').onclick = () => startLevel(level);
+$('b-next').onclick = () => startLevel(level + 1);
+$('b-check').onclick = check;
+$('ans').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+
+function startLevel(n) {
+  level = n; lives = 3; queue = shuffle(LEVELS[n].items()); total = queue.length; solved = 0;
+  $('lvl').textContent = `Level ${n+1} of ${N} · ${LEVELS[n].name}`; $('task').textContent = LEVELS[n].task;
+  drawLives(); show('s-game'); next();
+}
+function drawLives() { $('lives').innerHTML = [0,1,2].map(i => `<span class="${i < lives ? '' : 'lost'}">${ANKH}</span>`).join(''); }
+const inputs = () => queue[0].answers.length > 1 ? [...$('prompt').querySelectorAll('input.in')] : [$('ans')];
+function next() {
+  $('bar').style.width = (100 * solved / total) + '%';
+  if (!queue.length) return levelDone();
+  const it = queue[0], multi = it.answers.length > 1;
+  $('prompt').innerHTML = it.html; $('fb').textContent = ''; $('fb').className = 'fb';
+  $('ans').classList.toggle('hidden', multi);
+  const ins = inputs();
+  ins.forEach((el, i) => {
+    el.value = ''; el.disabled = false;
+    if (multi) el.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return; e.preventDefault();
+      if (i < ins.length - 1 && !ins[i+1].value.trim()) ins[i+1].focus(); else check();
+    });
+  });
+  $('b-check').disabled = false; busy = false;
+  setTimeout(() => ins[0].focus(), 30);
+}
+function check() {
+  if (busy) return;
+  const it = queue[0], ins = inputs(), vals = ins.map(el => norm(el.value));
+  if (vals.some(v => !v)) { ins[vals.findIndex(v => !v)].focus(); return; }
+  busy = true; ins.forEach(el => el.disabled = true); $('b-check').disabled = true;
+  if (vals.every((v, i) => v === it.answers[i])) {
+    $('fb').textContent = 'Correct!'; $('fb').className = 'fb ok';
+    queue.shift(); solved++; setTimeout(next, 650);
+  } else {
+    mistakes[level]++; lives--; drawLives();
+    $('prompt').classList.remove('shake'); void $('prompt').offsetWidth; $('prompt').classList.add('shake');
+    $('fb').innerHTML = `Not right. The answer is: <span class="right">${it.show}</span>`; $('fb').className = 'fb no';
+    // Aufgabe kommt später wieder (nicht sofort, damit man nicht einfach abschreibt)
+    queue.shift(); queue.splice(Math.min(queue.length, 3 + Math.floor(Math.random()*3)), 0, it);
+    if (lives <= 0) { curses++; setTimeout(() => show('s-curse'), 2200); }
+    else setTimeout(next, 2600);
+  }
+}
+function levelDone() {
+  if (level === N - 1) return certificate();
+  $('done-h').textContent = `Level ${level+1} done!`;
+  $('done-p').textContent = (mistakes[level] === 0 ? 'No mistakes – great! ' : `Mistakes: ${mistakes[level]}. `) + `Next: ${LEVELS[level+1].name}`;
+  show('s-done');
+}
+function certificate() {
+  const m = mistakes.reduce((a,b) => a+b, 0);
+  const stars = m <= 3 && curses === 0 ? 3 : (m <= 10 ? 2 : 1);
+  $('c-name').textContent = player;
+  $('c-stars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+  const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
+  $('c-table').innerHTML = LEVELS.map((L, i) => row(`Level ${i+1} · ${L.name}`, mistakes[i] === 1 ? '1 mistake' : `${mistakes[i]} mistakes`)).join('')
+    + row('The curse of the pharaoh', curses === 0 ? 'never' : (curses === 1 ? '1 time' : `${curses} times`));
+  const d = new Date();
+  $('c-date').textContent = d.toLocaleDateString('de-AT', {day:'2-digit', month:'2-digit', year:'numeric'}) + ' · ' + d.toLocaleTimeString('de-AT', {hour:'2-digit', minute:'2-digit'});
+  show('s-cert');
+}
+</script>
+</body>
+</html>
