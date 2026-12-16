@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Questions in the Past · E2</title>
+<style>
+:root{
+  --sand:#f4e6c4; --papyrus:#f8eed4; --gold:#c8962c; --gold-d:#9a6e17; --lapis:#1f4e8c; --lapis-d:#163a69;
+  --red:#b4532a; --ink:#3b2a14; --ink-soft:#6b5536; --ok:#2f7d4a; --line:#d9c08a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--sand);color:var(--ink);font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif;
+  background-image:radial-gradient(rgba(154,110,23,.08) 1px,transparent 1px);background-size:14px 14px;
+  display:flex;flex-direction:column;align-items:center;min-height:100%;-webkit-text-size-adjust:100%}
+header{width:100%;background:var(--lapis);color:#f8eed4;position:relative;overflow:hidden}
+header .in{max-width:760px;margin:0 auto;padding:14px 16px 10px;display:flex;align-items:center;gap:14px}
+header svg{flex:none}
+header h1{margin:0;font-size:22px;letter-spacing:.5px;font-weight:700}
+header p{margin:2px 0 0;font-size:14px;opacity:.85}
+.band{height:12px;width:100%;background:
+  linear-gradient(135deg,var(--gold) 25%,transparent 25%) -6px 0/12px 12px,
+  linear-gradient(225deg,var(--gold) 25%,transparent 25%) -6px 0/12px 12px,
+  linear-gradient(315deg,var(--gold) 25%,transparent 25%) 0 0/12px 12px,
+  linear-gradient(45deg,var(--gold) 25%,var(--red) 25%) 0 0/12px 12px}
+main{width:100%;max-width:760px;padding:18px 16px 40px;flex:1}
+.card{background:var(--papyrus);border:2px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 3px 0 rgba(154,110,23,.25)}
+h2{margin:0 0 10px;font-size:22px;color:var(--lapis-d)}
+p{line-height:1.5;margin:8px 0}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:22px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fffaf0;color:var(--ink);outline:none}
+input[type=text]:focus{border-color:var(--lapis)}
+.btn{display:inline-block;font:inherit;font-size:18px;font-weight:700;padding:12px 20px;border-radius:10px;border:none;cursor:pointer;
+  background:var(--lapis);color:#fff;box-shadow:0 3px 0 var(--lapis-d);margin:12px 8px 0 0}
+.btn.gold{background:var(--gold);box-shadow:0 3px 0 var(--gold-d);color:#2b1d07}
+.btn.ghost{background:transparent;color:var(--lapis);box-shadow:none;border:2px solid var(--lapis)}
+.btn:disabled{opacity:.45;cursor:default}
+.rules li{margin:6px 0;line-height:1.45}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.lvl{font-weight:700;color:var(--lapis-d)}
+.lives{display:flex;gap:4px}
+.lives svg{width:26px;height:34px}
+.lives .lost{opacity:.18}
+.bar{height:12px;background:#ead9ad;border-radius:8px;overflow:hidden;margin:6px 0 16px}
+.bar>div{height:100%;background:var(--gold);width:0;transition:width .3s}
+.task{font-size:15px;color:var(--ink-soft);margin:0 0 6px}
+.prompt{font-size:28px;line-height:1.35;margin:4px 0 14px}
+.prompt b{color:var(--lapis-d)}
+.prompt .gap{display:inline-block;min-width:90px;border-bottom:3px solid var(--gold);color:var(--gold-d)}
+.hint{font-size:20px;color:var(--ink-soft)}
+.row{display:flex;gap:10px;align-items:stretch}
+.row input{flex:1}
+.row .btn{margin:0}
+.fb{min-height:34px;margin-top:12px;font-size:20px;font-weight:700}
+.fb.ok{color:var(--ok)}
+.fb.no{color:var(--red)}
+.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.cert{text-align:center;border:6px double var(--gold);background:#fffaf0}
+.cert h2{font-size:28px;margin-top:6px}
+.cert .name{font-size:30px;font-weight:700;color:var(--lapis-d);border-bottom:2px solid var(--line);display:inline-block;padding:0 18px 4px;margin:6px 0 10px}
+.cert table{margin:10px auto;border-collapse:collapse;font-size:18px}
+.cert td{padding:6px 14px;border-bottom:1px solid var(--line);text-align:left}
+.cert td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.stars{font-size:40px;letter-spacing:6px;color:var(--gold);margin:4px 0}
+.small{font-size:14px;color:var(--ink-soft)}
+.shot{margin-top:14px;padding:12px;border-radius:10px;background:var(--lapis);color:#fff;font-weight:700}
+.curse{text-align:center}
+.curse h2{color:var(--red);font-size:28px}
+.hidden{display:none}
+.wchip{display:inline-block;background:#fffaf0;border:2px solid var(--gold);border-radius:10px;padding:2px 10px;margin:3px 2px;font-size:24px}
+.q2{display:inline-block;margin-top:8px;color:var(--lapis-d)}
+.prompt u{text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:4px}
+.wrongq{background:#f8dada;border-radius:6px;padding:0 8px}
+#ans.full{font-size:20px}
+.prompt input.in{font:inherit;font-size:24px;padding:4px 8px;margin:2px 0;border:2px solid var(--gold);border-radius:8px;background:#fffaf0;color:var(--ink);outline:none;vertical-align:baseline}
+.prompt input.in:focus{border-color:var(--lapis)}
+.right{color:var(--ink);font-weight:400}
+.right b.sol{color:var(--lapis)}
+@media (max-width:520px){.cert table{font-size:15px}.cert td{padding:5px 6px}.prompt{font-size:23px}header h1{font-size:19px}.row{flex-direction:column}.row .btn{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <svg width="64" height="46" viewBox="0 0 64 46" aria-hidden="true">
+      <circle cx="50" cy="12" r="7" fill="#c8962c"/>
+      <polygon points="4,44 24,12 44,44" fill="#c8962c"/>
+      <polygon points="24,12 44,44 34,44" fill="#9a6e17"/>
+      <polygon points="30,44 44,22 58,44" fill="#e0b450"/>
+      <polygon points="44,22 58,44 51,44" fill="#9a6e17"/>
+    </svg>
+    <div><h1>Questions in the Past</h1><p>Grammar · E2 · Ancient Egypt</p></div>
+  </div>
+  <div class="band"></div>
+</header>
+
+<main>
+  <!-- Start -->
+  <section id="s-start" class="card">
+    <h2>Welcome, archaeologist!</h2>
+    <p>Where <b>did</b> Carter go? Who <b>found</b> the tomb? Why <b>was</b> the pharaoh angry? Ask the right questions and get through all 6 levels.</p>
+    <label for="name">Your name</label>
+    <input type="text" id="name" maxlength="30" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="First name and last name">
+    <div>
+      <button class="btn gold" id="b-rules">Rules</button>
+      <button class="btn" id="b-start" disabled>Start</button>
+    </div>
+    <p class="small">Read the rules first.</p>
+  </section>
+
+  <!-- Rules -->
+  <section id="s-rules" class="card hidden">
+    <h2>Rules</h2>
+    <ul class="rules">
+      <li>There are <b>6 levels</b>. You play them one after the other.</li>
+      <li><b>Level 1:</b> Put the words in the right order. Write the question.</li>
+      <li><b>Level 2:</b> Write the question word. <i>When, Where, Who, How many …</i></li>
+      <li><b>Level 3:</b> Write <b>did</b>, <b>was</b> or <b>were</b>.</li>
+      <li><b>Level 4:</b> Ask about the underlined part. Write the whole question.</li>
+      <li><b>Level 5:</b> Who-questions – with or without <b>did</b>?</li>
+      <li><b>Level 6:</b> Expert level. Find the mistake and write the correct question.</li>
+      <li>You don’t need a question mark. Capital letters don’t matter.</li>
+      <li>Press <b>Enter</b> or <b>Check</b>.</li>
+      <li>You have <b>3 lives</b> in every level. A wrong answer costs one life. You see the right answer, and the task comes back later.</li>
+      <li>No lives left? <b>The curse of the pharaoh!</b> The level starts again.</li>
+      <li>At the end you get a <b>certificate</b>. Take <b>1 screenshot</b> of the certificate and put it in OneNote.</li>
+    </ul>
+    <button class="btn" id="b-back">OK</button>
+  </section>
+
+  <!-- Game -->
+  <section id="s-game" class="card hidden">
+    <div class="top">
+      <div class="lvl" id="lvl">Level 1 of 3</div>
+      <div class="lives" id="lives"></div>
+    </div>
+    <div class="bar"><div id="bar"></div></div>
+    <p class="task" id="task"></p>
+    <div class="prompt" id="prompt"></div>
+    <div class="row">
+      <input type="text" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer">
+      <button class="btn" id="b-check">Check</button>
+    </div>
+    <div class="fb" id="fb"></div>
+  </section>
+
+  <!-- Curse -->
+  <section id="s-curse" class="card curse hidden">
+    <svg width="90" height="90" viewBox="0 0 90 90" aria-hidden="true">
+      <path d="M20 20 Q45 5 70 20 L66 70 Q45 85 24 70 Z" fill="#1f4e8c"/>
+      <path d="M28 28 Q45 20 62 28 L60 62 Q45 72 30 62 Z" fill="#c8962c"/>
+      <circle cx="38" cy="42" r="4" fill="#3b2a14"/><circle cx="52" cy="42" r="4" fill="#3b2a14"/>
+      <path d="M38 56 Q45 52 52 56" stroke="#3b2a14" stroke-width="3" fill="none"/>
+    </svg>
+    <h2>The curse of the pharaoh!</h2>
+    <p>No lives left. This level starts again.</p>
+    <button class="btn" id="b-again">Try again</button>
+  </section>
+
+  <!-- Level done -->
+  <section id="s-done" class="card hidden">
+    <h2 id="done-h">Level 1 done!</h2>
+    <p id="done-p"></p>
+    <button class="btn" id="b-next">Next level</button>
+  </section>
+
+  <!-- Certificate -->
+  <section id="s-cert" class="card cert hidden">
+    <div class="small">Grammar · E2</div>
+    <h2>Certificate</h2>
+    <div>Questions in the Past</div>
+    <div class="name" id="c-name"></div>
+    <div class="stars" id="c-stars"></div>
+    <table id="c-table"></table>
+    <div class="small" id="c-date"></div>
+    <div class="shot">Take 1 screenshot of this certificate and put it in OneNote.</div>
+  </section>
+</main>
+
+<script>
+// Questions in the Past – Übungs-App zu G13 (E2, Ancient Egypt). Alle Antworten getippt, ohne Apostroph nötig.
+// Jede Aufgabe: [Anzeige, [richtige Antworten …]] – andere richtige Antworten stehen mit im Array.
+const L1 = [ // Word order (Teile werden jedes Mal neu gemischt)
+  [['did', 'where', 'go', 'you', 'last summer'], ['where did you go last summer']],
+  [['you', 'what', 'did', 'for breakfast', 'have'], ['what did you have for breakfast']],
+  [['was', 'the film', 'how'], ['how was the film']],
+  [['they', 'when', 'arrive', 'did'], ['when did they arrive']],
+  [['were', 'why', 'sad', 'you'], ['why were you sad']],
+  [['the pharaoh', 'old', 'was', 'how'], ['how old was the pharaoh']],
+  [['built', 'the pyramids', 'who'], ['who built the pyramids']],
+  [['did', 'you', 'how many', 'see', 'mummies'], ['how many mummies did you see']]
+];
+const L2 = [ // Question word for the underlined part
+  ['Max played football <u>on Sunday</u>.', '… did Max play football?', ['when', 'what day']],
+  ['The children had <u>pasta</u> for lunch.', '… did the children have for lunch?', ['what']],
+  ['The cat was <u>under the bed</u>.', '… was the cat?', ['where']],
+  ['Anna was late <u>because she missed the bus</u>.', '… was Anna late?', ['why']],
+  ['Tom called <u>his grandma</u>.', '… did Tom call?', ['who', 'whom']],
+  ['Lena bought <u>three</u> books.', '… books did Lena buy?', ['how many']],
+  ['The flight took <u>four hours</u>.', '… did the flight take?', ['how long']],
+  ['Ben went to school <u>by bike</u>.', '… did Ben go to school?', ['how']],
+  ['It was <u>Mia’s</u> phone.', '… phone was it?', ['whose']],
+  ['The museum opened <u>at nine o’clock</u>.', '… did the museum open?', ['when', 'what time']]
+];
+const L3 = [ // did, was or were?
+  ['… you at home yesterday?', ['were']], ['… she find her phone?', ['did']], ['Where … they go last summer?', ['did']],
+  ['Why … he so tired?', ['was']], ['… the pyramids very big?', ['were']], ['What … you eat for dinner?', ['did']],
+  ['How … your holiday?', ['was']], ['When … Carter find the tomb?', ['did']], ['… it cold in Egypt?', ['was']],
+  ['Who … you meet at the party?', ['did']]
+];
+const L4 = [ // Ask about the underlined part
+  ['Carter went to Egypt <u>when he was 17</u>.', ['when did carter go to egypt', 'when did he go to egypt']],
+  ['The workers built <u>a pyramid</u>.', ['what did the workers build', 'what did they build']],
+  ['The mummy was <u>in a sarcophagus</u>.', ['where was the mummy', 'where was it']],
+  ['The thieves came <u>at night</u>.', ['when did the thieves come', 'when did they come']],
+  ['The children were happy <u>because they found a cat</u>.', ['why were the children happy', 'why were they happy']],
+  ['The farmer had <u>ten</u> geese.', ['how many geese did the farmer have', 'how many geese did he have']],
+  ['Emma bought <u>a book</u> for her grandma.', ['what did emma buy for her grandma', 'what did emma buy', 'what did she buy for her grandma', 'what did she buy']],
+  ['They went to Vienna <u>by train</u>.', ['how did they go to vienna', 'how did they travel to vienna', 'how did they get to vienna']]
+];
+const L5 = [ // Who / What – with or without did?
+  ['<u>Carter</u> found the tomb.', ['who found the tomb', 'who found it']],
+  ['Carter met <u>Lord Carnarvon</u>.', ['who did carter meet', 'whom did carter meet', 'who did he meet', 'whom did he meet']],
+  ['<u>A snake</u> killed the bird.', ['what killed the bird', 'what killed it']],
+  ['<u>Emma</u> bought a book.', ['who bought a book', 'who bought it']],
+  ['Emma called <u>her grandma</u>.', ['who did emma call', 'whom did emma call', 'who did she call', 'whom did she call']],
+  ['<u>The soldiers</u> guarded the tombs.', ['who guarded the tombs', 'who guarded them']],
+  ['The priest helped <u>the pharaoh</u>.', ['who did the priest help', 'whom did the priest help', 'who did he help', 'whom did he help']],
+  ['<u>Something strange</u> happened in the tomb.', ['what happened in the tomb', 'what happened', 'what happened there']]
+];
+const L6 = [ // Expert: find the mistake
+  ['Where you went yesterday?', ['where did you go yesterday']],
+  ['Did they saw the mummy?', ['did they see the mummy']],
+  ['Did you were at school?', ['were you at school']],
+  ['Who did found the treasure?', ['who found the treasure']],
+  ['Why did she sad?', ['why was she sad']],
+  ['What did you ate for lunch?', ['what did you eat for lunch']],
+  ['How many pyramids you saw?', ['how many pyramids did you see']],
+  ['When the film started?', ['when did the film start']]
+];
+const shuffle = a => { a = [...a]; for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const Q = s => cap(s).replace(/\begypt\b/g,'Egypt').replace(/\bcarter\b/g,'Carter').replace(/\bvienna\b/g,'Vienna')
+  .replace(/\bemma\b/g,'Emma').replace(/\blord carnarvon\b/g,'Lord Carnarvon') + '?';
+const GAP = '<span class="gap">&nbsp;?&nbsp;</span>';
+const B = t => `<b class="sol">${t}</b>`;
+const LEVELS = [
+  {name:'Word order', task:'Put the words in the right order. Write the question.', full:true,
+   items: () => L1.map(([w, a]) => ({html:`<span class="chips">${shuffle(w).map(x => `<span class="wchip">${x}</span>`).join(' ')}</span>`, answers:a, show:B(Q(a[0]))}))},
+  {name:'Question words', task:'Write the question word for the underlined part.',
+   items: () => L2.map(([s, q, a]) => ({html:`${s}<br><span class="q2">${GAP} ${q.replace('… ', '')}</span>`, answers:a, show:`${B(cap(a[0]))} ${q.replace('… ', '')}`}))},
+  {name:'did, was or were?', task:'Write did, was or were.',
+   items: () => L3.map(([s, a]) => ({html:s.replace('…', GAP), answers:a, show:s.replace('…', B(a[0])).replace(/^<b class="sol">(\w)/, (m, c) => m.replace(c, c.toUpperCase()))}))},
+  {name:'Ask the question', task:'Ask about the underlined part. Write the question.', full:true,
+   items: () => L4.map(([s, a]) => ({html:s, answers:a, show:B(Q(a[0]))}))},
+  {name:'Who – with or without did?', task:'Ask about the underlined part. Careful with did!', full:true,
+   items: () => L5.map(([s, a]) => ({html:s, answers:a, show:B(Q(a[0]))}))},
+  {name:'Expert · Find the mistake', task:'There is one mistake. Write the correct question.', full:true,
+   items: () => L6.map(([s, a]) => ({html:`<span class="wrongq">${s}</span>`, answers:a, show:B(Q(a[0]))}))}
+];
+const N = LEVELS.length;
+const ANKH = '<svg viewBox="0 0 26 34"><ellipse cx="13" cy="8" rx="6" ry="7" fill="none" stroke="#c8962c" stroke-width="3.2"/><rect x="11.4" y="14" width="3.2" height="19" fill="#c8962c"/><rect x="3" y="15.5" width="20" height="3.2" fill="#c8962c"/></svg>';
+
+const $ = id => document.getElementById(id);
+const show = id => { for (const s of document.querySelectorAll('main > section')) s.classList.add('hidden'); $(id).classList.remove('hidden'); window.scrollTo(0, 0); };
+// Fragezeichen, Punkt und Großschreibung sind egal; ’ und ' gelten gleich
+const norm = s => s.toLowerCase().replace(/[’`´]/g,"'").replace(/[?.!,]/g,' ').replace(/\s+/g,' ').trim();
+
+let rulesSeen = false, player = '', level = 0, queue = [], total = 0, solved = 0, lives = 3, busy = false;
+const mistakes = Array(N).fill(0); let curses = 0;
+
+$('name').addEventListener('input', () => { $('b-start').disabled = !(rulesSeen && $('name').value.trim().length >= 2); });
+$('b-rules').onclick = () => show('s-rules');
+$('b-back').onclick = () => { rulesSeen = true; show('s-start'); $('name').dispatchEvent(new Event('input')); $('name').focus(); };
+$('b-start').onclick = () => { player = $('name').value.trim(); startLevel(0); };
+$('b-again').onclick = () => startLevel(level);
+$('b-next').onclick = () => startLevel(level + 1);
+$('b-check').onclick = check;
+$('ans').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+// Kein Einfügen aus der Zwischenablage (sonst lässt sich die angezeigte Lösung einfach kopieren)
+$('ans').addEventListener('paste', e => e.preventDefault());
+
+function startLevel(n) {
+  level = n; lives = 3; queue = shuffle(LEVELS[n].items()); total = queue.length; solved = 0;
+  $('lvl').textContent = `Level ${n+1} of ${N} · ${LEVELS[n].name}`; $('task').textContent = LEVELS[n].task;
+  $('ans').classList.toggle('full', !!LEVELS[n].full);
+  $('ans').placeholder = LEVELS[n].full ? 'Type the whole question …' : '';
+  drawLives(); show('s-game'); next();
+}
+function drawLives() { $('lives').innerHTML = [0,1,2].map(i => `<span class="${i < lives ? '' : 'lost'}">${ANKH}</span>`).join(''); }
+function next() {
+  $('bar').style.width = (100 * solved / total) + '%';
+  if (!queue.length) return levelDone();
+  $('prompt').innerHTML = queue[0].html; $('fb').textContent = ''; $('fb').className = 'fb';
+  $('ans').value = ''; $('ans').disabled = false; $('b-check').disabled = false; busy = false;
+  setTimeout(() => $('ans').focus(), 30);
+}
+function check() {
+  if (busy) return;
+  const v = norm($('ans').value); if (!v) return;
+  busy = true; $('ans').disabled = true; $('b-check').disabled = true;
+  const it = queue[0];
+  if (it.answers.map(norm).includes(v)) {
+    $('fb').textContent = 'Correct!'; $('fb').className = 'fb ok';
+    queue.shift(); solved++; setTimeout(next, 700);
+  } else {
+    mistakes[level]++; lives--; drawLives();
+    $('prompt').classList.remove('shake'); void $('prompt').offsetWidth; $('prompt').classList.add('shake');
+    $('fb').innerHTML = `Not right. The answer is: <span class="right">${it.show}</span>`; $('fb').className = 'fb no';
+    queue.shift(); queue.splice(Math.min(queue.length, 3 + Math.floor(Math.random()*3)), 0, it);
+    if (lives <= 0) { curses++; setTimeout(() => show('s-curse'), 2600); }
+    else setTimeout(next, 3000);
+  }
+}
+function levelDone() {
+  if (level === N - 1) return certificate();
+  $('done-h').textContent = `Level ${level+1} done!`;
+  $('done-p').textContent = (mistakes[level] === 0 ? 'No mistakes – great! ' : `Mistakes: ${mistakes[level]}. `) + `Next: ${LEVELS[level+1].name}`;
+  show('s-done');
+}
+function certificate() {
+  const m = mistakes.reduce((a,b) => a+b, 0);
+  const stars = m <= 3 && curses === 0 ? 3 : (m <= 8 ? 2 : 1);
+  $('c-name').textContent = player;
+  $('c-stars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+  const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
+  $('c-table').innerHTML = LEVELS.map((L, i) => row(`Level ${i+1} · ${L.name}`, mistakes[i] === 1 ? '1 mistake' : `${mistakes[i]} mistakes`)).join('')
+    + row('The curse of the pharaoh', curses === 0 ? 'never' : (curses === 1 ? '1 time' : `${curses} times`));
+  const d = new Date();
+  $('c-date').textContent = d.toLocaleDateString('de-AT', {day:'2-digit', month:'2-digit', year:'numeric'}) + ' · ' + d.toLocaleTimeString('de-AT', {hour:'2-digit', minute:'2-digit'});
+  show('s-cert');
+}
+</script>
+</body>
+</html>
